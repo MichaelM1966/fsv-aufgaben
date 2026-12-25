@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>FSV Planer ist umgezogen</title>
+<p>Die App ist umgezogen: <a href="https://michaelm1966.github.io/fsv-planer/">FSV Planer öffnen</a></p>
+<script>
+// Der alte Empfänger für Mitteilungen wird abgemeldet, sonst kämen Erinnerungen doppelt.
+const weiter = () => location.replace('https://michaelm1966.github.io/fsv-planer/' + location.hash);
+setTimeout(weiter, 3000);
+Promise.resolve(navigator.serviceWorker?.getRegistration()).then(r => r?.unregister()).catch(() => {}).then(weiter);
+</script>
+</html>
